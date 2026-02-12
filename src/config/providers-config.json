@@ -1,0 +1,33 @@
+{
+  "providers": {
+    "claude-code": {
+      "enabled": true,
+      "models": [
+        "claude-sonnet-4-5",
+        "claude-haiku-4-5",
+        "claude-opus-4-5"
+      ]
+    },
+    "anthropic": {
+      "enabled": true,
+      "models": [
+        "claude-sonnet-4-5",
+        "claude-haiku-4-5",
+        "claude-opus-4-5"
+      ]
+    },
+    "openai-codex": {
+      "enabled": true,
+      "models": [
+        "gpt-5.2-codex",
+        "gpt-5.2",
+        "gpt-5.1-codex-max",
+        "gpt-5.1-codex-mini"
+      ]
+    },
+    "ollama": {
+      "enabled": true,
+      "models": []
+    }
+  }
+}

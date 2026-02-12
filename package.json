@@ -1,20 +1,27 @@
 {
-  "name": "maximus",
+  "name": "maximus-gateway",
   "version": "0.5.0",
-  "description": "Multi-provider LLM gateway with terminal-style UI",
+  "description": "Maximus - REST gateway server for multi-provider LLM chat",
   "author": "morissonmaciel",
   "license": "GPL-3.0",
   "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "start": "concurrently \"npm run gateway\" \"npm run web\"",
-    "start-container": "concurrently \"GATEWAY_PORT=3001 npm run gateway\" \"WEB_PORT=3000 GATEWAY_PORT=3001 GATEWAY_PUBLIC_PORT=30001 npm run web\"",
-    "gateway": "cd gateway && npm run dev",
-    "web": "cd web && npm run dev",
-    "install:all": "npm install && cd gateway && npm install && cd ../web && npm install",
-    "install:gateway": "cd gateway && npm install",
-    "install:web": "cd web && npm install"
+    "start": "node src/server.js",
+    "dev": "node --watch --experimental-sqlite src/server.js"
   },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0",
+    "cron-parser": "^5.5.0",
+    "node-cron": "^4.2.1",
+    "node-llama-cpp": "^3.15.1",
+    "ollama": "^0.5.0",
+    "openai": "^4.86.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "overrides": {
+    "tar": "^7.5.7"
   }
 }
