@@ -154,6 +154,7 @@ Only credentials are persisted. Provider endpoints and defaults are hardcoded.
 The gateway communicates with clients over HTTP REST endpoints.
 
 Full API reference and examples: [`docs/rest-api.md`](docs/rest-api.md).
+Quick start chat flow: [`docs/quickstart.md`](docs/quickstart.md).
 
 ### Core Endpoints
 
@@ -162,10 +163,10 @@ Full API reference and examples: [`docs/rest-api.md`](docs/rest-api.md).
 - `GET /api/catalog?sessionId=...`
 - `GET /api/session?sessionId=...`
 - `GET /api/history?sessionId=...` (requires `X-Workspace-UUID`)
-- `GET /api/events?sessionId=...&after=...&limit=...`
+- `GET /api/events?sessionId=...&after=...&limit=...` (requires `X-Workspace-UUID`)
 - `GET /api/workspace?sessionId=...`
 - `GET /api/workspaces`
-- `POST /api/message`
+- `POST /api/message` (requires `X-Workspace-UUID`)
 - `POST /api/rpc` (requires `X-Workspace-UUID`)
 - `POST /api/provider`
 - `POST /api/model`
@@ -179,9 +180,10 @@ Workspace deletion (`DELETE /api/workspace/:uuid`) also requires `X-Workspace-UU
 
 ### Event Polling Pattern
 
-1. Call `POST /api/message`.
-2. Poll `GET /api/events` with `after=<lastCursor>` for incremental updates.
-3. Apply `sessionPatch` and streaming events in order by `id`.
+1. Call `POST /api/workspace/activate` and store returned `workspace.uuid`.
+2. Call `POST /api/message` with `X-Workspace-UUID: <workspace.uuid>`.
+3. Poll `GET /api/events` with `after=<lastCursor>` and the same header.
+4. Apply `sessionPatch` and streaming events in order by `id`.
 
 ## Memory System
 

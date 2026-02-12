@@ -375,9 +375,10 @@ Example success response:
 
 1. `GET /api/config` to initialize session and config.
 2. `GET /api/catalog` for providers/models.
-3. `GET /api/session` to load prior history.
-4. `POST /api/message` for new user input.
-5. `GET /api/events` loop using returned `cursor`.
+3. `POST /api/workspace/activate` to get `workspace.uuid`.
+4. `GET /api/session` to load prior history.
+5. `POST /api/message` with `X-Workspace-UUID: <workspace.uuid>`.
+6. `GET /api/events` loop with the same `X-Workspace-UUID` and returned `cursor`.
 
 ## Event Types You Should Handle
 

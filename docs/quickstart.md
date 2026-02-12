@@ -23,43 +23,60 @@ GATEWAY_PORT=4000 npm start
 ```bash
 BASE_URL="http://localhost:3000"
 SESSION_ID="demo-session-001"
+WORKSPACE_PATH="$HOME"
 ```
 
-## 3) Start Chat Session Immediately
+## 3) Activate Workspace and Get UUID
+
+`/api/message` and `/api/events` require `X-Workspace-UUID`.
+
+```bash
+WORKSPACE_UUID=$(curl -s -X POST "$BASE_URL/api/workspace/activate" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "sessionId": "'"$SESSION_ID"'",
+    "path": "'"$WORKSPACE_PATH"'"
+  }' | jq -r '.workspace.uuid')
+```
+
+## 4) Start Chat Session Immediately
 
 Send first user message:
 
 ```bash
 curl -s -X POST "$BASE_URL/api/message" \
   -H "Content-Type: application/json" \
+  -H "X-Workspace-UUID: $WORKSPACE_UUID" \
   -d '{
     "sessionId": "'"$SESSION_ID"'",
     "content": "Hello. Please introduce yourself briefly."
   }'
 ```
 
-## 4) Poll Streaming/Session Events
+## 5) Poll Streaming/Session Events
 
 ```bash
-curl -s "$BASE_URL/api/events?sessionId=$SESSION_ID&after=0&limit=100"
+curl -s "$BASE_URL/api/events?sessionId=$SESSION_ID&after=0&limit=100" \
+  -H "X-Workspace-UUID: $WORKSPACE_UUID"
 ```
 
 Use returned `cursor` as the next `after` value.
 
-## 5) Continue Chat
+## 6) Continue Chat
 
 Send another message:
 
 ```bash
 curl -s -X POST "$BASE_URL/api/message" \
   -H "Content-Type: application/json" \
+  -H "X-Workspace-UUID: $WORKSPACE_UUID" \
   -d '{
     "sessionId": "'"$SESSION_ID"'",
     "content": "Now summarize this session in 3 bullet points."
   }'
 ```
 
-## 6) Verify Persisted History
+## 7) Verify Persisted History
 
 ```bash
 curl -s "$BASE_URL/api/session?sessionId=$SESSION_ID"
